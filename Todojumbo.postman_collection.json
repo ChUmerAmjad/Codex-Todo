@@ -1,0 +1,245 @@
+{
+  "info": {
+    "name": "Todojumbo",
+    "_postman_id": "todojumbo-collection-0001",
+    "description": "Collection for Todojumbo API (local dev).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Root - GET /",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            ""
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "200 Todojumbo API running",
+          "originalRequest": {},
+          "status": "OK",
+          "code": 200,
+          "body": "Todojumbo API running",
+          "_postman_previewlanguage": "text"
+        }
+      ]
+    },
+    {
+      "name": "Create Task - POST /create",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Buy milk\",\n  \"description\": \"2 liters\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/create",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "create"
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "201 Task created",
+          "originalRequest": {},
+          "status": "Created",
+          "code": 201,
+          "body": "{\n  \"message\": \"Task created\",\n  \"task\": {\n    \"id\": 1,\n    \"title\": \"Buy milk\",\n    \"description\": \"2 liters\",\n    \"status\": \"pending\",\n    \"created_at\": \"2025-10-22T00:00:00.000Z\"\n  }\n}",
+          "_postman_previewlanguage": "json"
+        },
+        {
+          "name": "400 Missing title",
+          "originalRequest": {},
+          "status": "Bad Request",
+          "code": 400,
+          "body": "{ \"error\": \"Title is required\" }",
+          "_postman_previewlanguage": "json"
+        }
+      ]
+    },
+    {
+      "name": "Get All Tasks - GET /tasks",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/tasks",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "tasks"
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "200 Tasks retrieved",
+          "originalRequest": {},
+          "status": "OK",
+          "code": 200,
+          "body": "{\n  \"message\": \"Tasks retrieved\",\n  \"tasks\": []\n}",
+          "_postman_previewlanguage": "json"
+        }
+      ]
+    },
+    {
+      "name": "Get Task - GET /task/:id",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/task/1",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "task",
+            "1"
+          ],
+          "variable": [
+            {
+              "key": "id",
+              "value": "1"
+            }
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "200 Task retrieved",
+          "originalRequest": {},
+          "status": "OK",
+          "code": 200,
+          "body": "{\n  \"message\": \"Task retrieved\",\n  \"task\": {\n    \"id\": 1,\n    \"title\": \"Buy milk\",\n    \"description\": \"2 liters\",\n    \"status\": \"pending\",\n    \"created_at\": \"2025-10-22T00:00:00.000Z\"\n  }\n}",
+          "_postman_previewlanguage": "json"
+        },
+        {
+          "name": "404 Task not found",
+          "originalRequest": {},
+          "status": "Not Found",
+          "code": 404,
+          "body": "{ \"error\": \"Task not found\" }",
+          "_postman_previewlanguage": "json"
+        }
+      ]
+    },
+    {
+      "name": "Update Status - POST /task/:id/status",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"status\": \"done\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/task/1/status",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "task",
+            "1",
+            "status"
+          ],
+          "variable": [
+            {
+              "key": "id",
+              "value": "1"
+            }
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "200 Task status updated",
+          "originalRequest": {},
+          "status": "OK",
+          "code": 200,
+          "body": "{\n  \"message\": \"Task status updated\",\n  \"task\": {\n    \"id\": 1,\n    \"title\": \"Buy milk\",\n    \"description\": \"2 liters\",\n    \"status\": \"done\",\n    \"created_at\": \"2025-10-22T00:00:00.000Z\"\n  }\n}",
+          "_postman_previewlanguage": "json"
+        },
+        {
+          "name": "400 Invalid status",
+          "originalRequest": {},
+          "status": "Bad Request",
+          "code": 400,
+          "body": "{ \"error\": \"Status must be 'pending' or 'done'\" }",
+          "_postman_previewlanguage": "json"
+        }
+      ]
+    },
+    {
+      "name": "Delete Task - DELETE /delete/:id",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/delete/1",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "delete",
+            "1"
+          ],
+          "variable": [
+            {
+              "key": "id",
+              "value": "1"
+            }
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "200 Task deleted",
+          "originalRequest": {},
+          "status": "OK",
+          "code": 200,
+          "body": "{ \"message\": \"Task deleted\", \"id\": 1 }",
+          "_postman_previewlanguage": "json"
+        },
+        {
+          "name": "404 Task not found",
+          "originalRequest": {},
+          "status": "Not Found",
+          "code": 404,
+          "body": "{ \"error\": \"Task not found\" }",
+          "_postman_previewlanguage": "json"
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:3000",
+      "type": "string"
+    }
+  ]
+}
